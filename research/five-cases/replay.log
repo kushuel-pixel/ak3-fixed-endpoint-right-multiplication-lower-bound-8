@@ -1,0 +1,26 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+[(1, 2, 13, 3271664, 3271662),
+ (2, 2, 13, 2969900, 2969899),
+ (2, 2, 14, 3585062, 3585060),
+ (2, 3, 16, 4056166, 4056164),
+ (2, 3, 17, 4482962, 4482960)]
+'AK3.Final.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.Final.five_cases_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ computed._native.native_decide.ax_1_1]
+AK3.Final.five_cases_excluded (c : AK3.Final.Case)
+  (hc : c ∈ [AK3.Final.c12e13, AK3.Final.c22e13, AK3.Final.c22e14, AK3.Final.c23e16, AK3.Final.c23e17]) :
+  ¬Nonempty (AK3.Final.Diagram AK3.Final.inputs c)
+'AK3.Final.five_cases_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AK3.Final.computed._native.native_decide.ax_1_1✝]
+Matched the six tapes and five integer witnesses.
+Lean catalogue: 122469 projected phased bands
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+(1,2): covered all 122469 submitted projected phased bands; 0 additional bands in the relaxation
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+(2,2): covered all 122469 submitted projected phased bands; 0 additional bands in the relaxation
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+(2,3): covered all 122469 submitted projected phased bands; 0 additional bands in the relaxation
