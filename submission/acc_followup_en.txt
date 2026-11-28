@@ -12,13 +12,15 @@ Hiromu Yasuno
 
 Submission text
 
-This follows up on ACC-P000039 and uses the same fixed ordered pairs S = (f, r) and (a, b) as ACC-P000034. ACC-P000039 showed that every path with fewer than eight right multiplications must have row order ABABAB or BABABA. I rule out both orders. Thus every path from S to (a, b) requires at least eight right multiplications.
+This follows up on ACC-P000039 and uses the same fixed ordered pairs S = (f, r) and (a, b) as ACC-P000034. ACC-P000039 showed that every path between these endpoints with fewer than eight right multiplications must have row order ABABAB or BABABA. I rule out both orders. Thus every path from S to (a, b) requires at least eight right multiplications.
 
 The statement allows all 14 moves. A right multiplication replaces one row by its product on the right with the other row or its inverse. Inversions and conjugations may occur anywhere. There is no bound on intermediate word length or on the total number of moves. The result is stated for ordered pairs of freely reduced words, with the free-group formulation following from the fixed-endpoint equivalence verified in ACC-P000039.
 
-An alternating six-multiplication path would force the image of a in a suitable quotient to be the product of two conjugates of f and one conjugate of its inverse. I use a quotient of the amalgam of the order-21 affine group and the cyclic group of order 15 over their common subgroup of order 3. A surface argument and integer weights reduce the possible diagrams for the required conjugate product to five cases. The exact search excludes all five, including all compatible edge-group phases.
+An alternating six-multiplication path would force the image of a in a suitable quotient to be the product of two conjugates of f and one conjugate of its inverse. The receiving group Q is a quotient of the amalgam of the order-21 affine group and the cyclic group of order 15 over their common subgroup of order 3.
 
-Lean checks the reduction to the conjugate product and the implication from its obstruction to the lower bound. The accompanying Python and C++ programs replay the integer inequalities and the final search. The argument leaves reachability and attainment at eight open. The connecting paths in ACC-P000034 can change the right-multiplication count, so the lower bound here concerns S to (a, b).
+Lean verifies the three-conjugate condition for an alternating path in any homomorphic image of the common quotient C. The assembly lemma derives the lower bound given the prior endpoint alternative, a homomorphism C → Q, and the obstruction to the conjugate product in Q. The manuscript constructs the homomorphism and proves the surface reduction by hand. The bundled Python programs check the input identities and the integer certificates that reduce the search to five cases. The C++ search excludes all five, including all compatible edge-group phases, which completes the obstruction used by the Lean lemma.
+
+The argument leaves reachability and attainment at eight open. The connecting paths in ACC-P000034 can change the right-multiplication count, so the lower bound here concerns S to (a, b).
 
 Reference Graph
 ACC-P000039
@@ -29,7 +31,7 @@ GitHub
 https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication-lower-bound-8
 
 Commit
-b5e9e5aab5ef75f1009495537cad7dd6dd1346ef
+67fcdfbc14e70574dd05209465452440e37c7d3f
 
 Proof and replay instructions
-https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication-lower-bound-8/blob/b5e9e5aab5ef75f1009495537cad7dd6dd1346ef/README.md
+https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication-lower-bound-8/blob/67fcdfbc14e70574dd05209465452440e37c7d3f/README.md
