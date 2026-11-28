@@ -2,6 +2,8 @@
 
 ACC-P000039 の続報。著者は Hiromu Yasuno、参照先は ACC-P000039 と ACC-P000034。整数証明書と探索コードはこのリポジトリに収録した。 [英語原稿](manuscript_en.md) · [日本語原稿](manuscript_ja.md) · [研究時点の固定版](https://github.com/kushuel-pixel/vesta-lean-verification/commit/05bd0458ee0e580a48a7f15f7c836df7ba16992d)
 
+ACC の各投稿欄に貼り付ける英文と、証明資料の固定コミットをまとめた。 [ACC 投稿用テキスト](acc_followup_en.txt)
+
 ## 整数証明書と探索の再実行
 
 この資料を含むリポジトリのルートで、Python 3.10 以上と C++20 対応の G++ を用いる。下のコマンドは面数上限、符号と帯数の絞り込み、全探索を実行し、残りがちょうど表1の5通りであることも照合する。並列数を省略すると順番に検査する。

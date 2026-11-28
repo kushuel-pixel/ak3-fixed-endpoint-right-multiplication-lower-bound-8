@@ -6,6 +6,7 @@ This is Hiromu Yasuno's follow-up to **ACC-P000039**, using the same fixed endpo
 
 ## Proof and evidence
 
+- The ACC follow-up text includes the title, claim fields, references, and pinned supporting-materials commit. [ACC submission text](submission/acc_followup_en.txt)
 - Read the [English paper](submission/AK3_lower_bound_en.pdf) or the [editable source](submission/manuscript_en.md).
 - The Lean reduction gives a product of three conjugates as a necessary condition for alternating six. The assembly lemma combines its obstruction with the earlier endpoint alternative. [Reduction](verified/AK3AlternatingSharedTriple.lean) · [Assembly lemma](submission/AK3SubmissionReduction.lean) · [Lean audit](submission/AK3SubmissionReduction.log)
 - The surface argument and integer certificates reduce the conjugate-product problem to five cases. The phase-labelled Python and C++ search excludes them all. [Five cases and proof notes](verified/AK3C0FinalExclusion_ja.md) · [Search results](verified/AK3C0FinalBands.log)

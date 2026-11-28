@@ -21,8 +21,8 @@ Passed check_c0_triangle_angles.py
 Running check_c0_final_bands.py 2,2
 Passed check_c0_annular_split.py
 Running check_c0_final_bands.py 2,3
-Passed check_c0_final_bands.py 2,2
 Passed check_c0_three_face_bands.py 1,2 11 12 15
+Passed check_c0_final_bands.py 2,2
 Passed check_c0_final_bands.py 2,3
 Passed check_c0_spherical_cuts.py 0 1
 Passed check_c0_final_bands.py 1,2
