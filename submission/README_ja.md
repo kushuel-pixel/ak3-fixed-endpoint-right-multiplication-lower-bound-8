@@ -18,7 +18,7 @@ python3 -E -B verify.py --jobs 4
 
 先行資料はコミット `f778250bd0d4f8dd33f338599d0e1089e3e55b97` に固定する。925個のモジュールの検証と先行定理の公理監査は、同リポジトリの `verify.py` が行う。追加の Lean ファイルは、先行定理の二択と、受け先での共役積の不成立から下界8を導く。商での共役積の不成立は原稿の曲面論と上の整数検算が与える。 [先行資料](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/tree/f778250bd0d4f8dd33f338599d0e1089e3e55b97) · [下界への接続](AK3SubmissionReduction.lean)
 
-今回の Lean ログは、既存の先行モジュールのビルド成果物を用いて、交互配置の帰着と下界への接続を Lean 4.35.0 で再ビルドした記録である。先行資料全体のクリーンビルドは、固定版に収録されている監査ログを参照する。 [今回の Lean ログ](AK3SubmissionReduction.log) · [先行資料の監査ログ](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/blob/f778250bd0d4f8dd33f338599d0e1089e3e55b97/evidence/research-clean.log)
+先行資料の固定版には925モジュールの完了済みクリーンビルドと、自由群での端点の同値性を確認した別の実行ログがある。今回の Lean ログは、先行モジュールのビルド成果物を用いて、交互配置の帰着と下界への接続を Lean 4.35.0 で再ビルドした記録である。今回の補題は準同型と排除を仮定に取る。準同型の構成と曲面への帰着は原稿で証明し、入力の恒等式・整数重み・探索は同梱のプログラムで確認する。 [今回の Lean ログ](AK3SubmissionReduction.log) · [先行資料のクリーンビルド](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/blob/f778250bd0d4f8dd33f338599d0e1089e3e55b97/evidence/research-clean.log) · [端点の同値性の監査](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/blob/f778250bd0d4f8dd33f338599d0e1089e3e55b97/evidence/submission-import.log)
 
 Lean 4.35.0 を使う。以下も本リポジトリのルートで開始する。先行資料の初回ビルドには時間がかかる。
 
