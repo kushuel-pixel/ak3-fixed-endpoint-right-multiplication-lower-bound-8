@@ -1,0 +1,13 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (1,2): weight 615, band bound 60, E in [11,15].
+forward (1,2) at 13 bands: excluded nodes 43814903 shapes 0 regions 242947614 gaps 33065430
+
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (2,2): cut weight 1328, band bound 104, E >= 13.
+forward (2,2) at 13 bands: excluded nodes 73 shapes 0 regions 792 gaps 53
+forward (2,2) at 14 bands: excluded nodes 154623 shapes 0 regions 2753837 gaps 108921
+
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (2,3): cut weight 210, band bound 14, E >= 15.
+forward (2,3) at 16 bands: excluded nodes 14080 shapes 0 regions 118083 gaps 10747
+forward (2,3) at 17 bands: excluded nodes 4965421 shapes 0 regions 59118650 gaps 4063373

@@ -1,0 +1,6 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+Phased tight band options: 26327; triangle-supported at both ends: 1069.
+Uncovered marked cuts (zero-based): [4, 5, 6, 7, 12, 13, 14, 15, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44].
+Forward equality p = 2q + 1 excluded independently of area.
+All 208503 phased band options: minimum boundary side costs [1, 1, 1, 4, 8, 8].
+For delta = 3(p+q+2) - E: 2(p+q) - 5 <= 22 delta; hence 68 p <= 130 q + 71.

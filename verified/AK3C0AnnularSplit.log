@@ -1,0 +1,4 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (1,2): weight 615, band bound 60, E in [11,15].
+Annulus with two monogons: 63 boundary partitions excluded.
+Rejected component tests: {'edge or weight bound': 33, 'interval side bound': 18, 'no monogon': 12}.

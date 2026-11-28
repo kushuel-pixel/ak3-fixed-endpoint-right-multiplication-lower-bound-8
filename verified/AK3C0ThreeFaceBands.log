@@ -1,0 +1,13 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (2,1): weight 1053, band bound 81, E in [13,15].
+E=15 all triangles: 115670 -> 61881 band options.
+forward (2,1) at 13 bands: excluded nodes 309 shapes 0 regions 95 gaps 248
+forward (2,1) at 14 bands: excluded nodes 214162 shapes 0 regions 37785 gaps 143030
+forward (2,1) at 15 bands: excluded nodes 1 shapes 0 regions 0 gaps 1
+
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+forward (1,2): weight 615, band bound 60, E in [11,15].
+E=15 all triangles: 118224 -> 62378 band options.
+forward (1,2) at 11 bands: excluded nodes 1267238 shapes 0 regions 215871 gaps 1189693
+forward (1,2) at 12 bands: excluded nodes 182510293 shapes 0 regions 44335144 gaps 172954472
+forward (1,2) at 15 bands: excluded nodes 1 shapes 0 regions 0 gaps 1

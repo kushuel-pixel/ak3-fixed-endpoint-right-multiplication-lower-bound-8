@@ -1,0 +1,4 @@
+vertex type 0: angle cap 399993; closed-walk maxima {3: 599990, 4: 1199979, 5: 1502676}.
+vertex type 1: angle cap 399992; closed-walk maxima {3: 599990, 4: 1199979, 5: 1523136}.
+forward: 414180 phased bands; scale 600000; masses (-1867014, 1393664, 1393671); least area <= 22.
+reverse: 531476 phased bands; scale 600000; masses (-3666932, 1373770, 1373767); least area <= 34.

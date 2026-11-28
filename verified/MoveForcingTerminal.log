@@ -1,0 +1,3 @@
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

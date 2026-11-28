@@ -1,0 +1,6 @@
+forward/zero: excluded; states by boundary count {1: 63, 2: 14, 3: 74, 4: 1}.
+reverse/zero: excluded; states by boundary count {1: 51, 2: 355, 3: 126, 4: 1}.
+forward/+: excluded; states by boundary count {1: 1, 2: 3435, 3: 42100, 4: 287, 5: 1}.
+forward/-: excluded; states by boundary count {1: 1, 2: 3433, 3: 41815, 4: 286, 5: 1}.
+reverse/+: excluded; states by boundary count {1: 47962, 2: 95809, 3: 114159, 4: 339, 5: 1}.
+reverse/-: excluded; states by boundary count {1: 48208, 2: 95809, 3: 114510, 4: 339, 5: 1}.

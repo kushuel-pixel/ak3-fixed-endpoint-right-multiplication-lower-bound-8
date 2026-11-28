@@ -1,0 +1,4 @@
+forward-zero: lengths [4, 4, 4, 42]; weight 47/9, cap 6; 136 exact covers, none has the required triangle degrees.
+reverse-zero: lengths [42, 42, 42, 4]; weight 126/24, cap 6; 110 exact covers, none has the required triangle degrees.
+forward-positive: lengths [4, 4, 4, 42, 142]; weight 337/32, cap 9; band bound exceeds Euler cap.
+reverse-negative: lengths [42, 42, 42, 4, 142]; weight 22/2, cap 9; band bound exceeds Euler cap.

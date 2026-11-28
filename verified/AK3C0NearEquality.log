@@ -1,0 +1,28 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+Deficit budget 8: 197914 phased band options.
+  gap=0, delta=1: 8400 q <= 9202.
+  gap=1, delta=4: 8400 q <= 29176.
+Deficit budget 4: 133484 phased band options.
+  gap=0, delta=2: 20 q <= 32.
+  gap=1, delta=5: 20 q <= 78.
+Deficit budget 0: 26327 phased band options.
+  gap=0, delta=3: 804 q <= 312.
+  gap=1, delta=6: 804 q <= 1362.
+Deficit budget 20: 208503 phased band options.
+  gap=1, delta=1: 16080 q <= 29136.
+Deficit budget 4: 133484 phased band options.
+  gap=0, delta=2: -2 q <= -2.
+  gap=1, delta=5: -2 q <= -18.
+Deficit budget 8: 197914 phased band options.
+  gap=1, delta=4: 0 q <= 0.
+gap=1, delta=4 forces equality on every band: 8765 phased options.
+Deficit budget 8: 8765 phased band options.
+  gap=1, delta=4: 88 q <= 115.
+Necessary ranges for q >= 1:
+  gap=0, delta=1: 1 <= q <= 1.
+  gap=0, delta=2: 1 <= q <= 1.
+  gap=0, delta=3: excluded.
+  gap=1, delta=1: 1 <= q <= 1.
+  gap=1, delta=4: 1 <= q <= 1.
+  gap=1, delta=5: excluded.
+  gap=1, delta=6: 1 <= q <= 1.

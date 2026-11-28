@@ -1,0 +1,3 @@
+2 marks (inverse screen False): 404877 phased bands; 122924 p + 122924 q <= -515260; excluded for all counts.
+4 marks (inverse screen True): 414148 phased bands; 220086 p + 220080 q <= 1449870; least area <= 6.
+4 marks (inverse screen True): 414148 phased bands; -906537 p + 722620 q <= 2351204.

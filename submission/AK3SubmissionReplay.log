@@ -1,0 +1,34 @@
+Running check_c0_spherical_cuts.py 0 1
+Running check_c0_uniform_bands.py
+Running check_c0_two_face_bands.py
+Running check_c0_two_face_bands.py --mixed
+Running check_c0_marked_area.py
+Passed check_c0_uniform_bands.py
+Running check_c0_extremal_bands.py
+Passed check_c0_marked_area.py
+Running check_c0_three_face_bands.py 2,1
+Passed check_c0_two_face_bands.py --mixed
+Running check_c0_three_face_bands.py 1,2 11 12 15
+Passed check_c0_extremal_bands.py
+Running check_c0_near_equality.py
+Passed check_c0_two_face_bands.py
+Running check_c0_triangle_angles.py
+Passed check_c0_near_equality.py
+Running check_c0_annular_split.py
+Passed check_c0_three_face_bands.py 2,1
+Running check_c0_final_bands.py 1,2
+Passed check_c0_triangle_angles.py
+Running check_c0_final_bands.py 2,2
+Passed check_c0_annular_split.py
+Running check_c0_final_bands.py 2,3
+Passed check_c0_final_bands.py 2,2
+Passed check_c0_three_face_bands.py 1,2 11 12 15
+Passed check_c0_final_bands.py 2,3
+Passed check_c0_spherical_cuts.py 0 1
+Passed check_c0_final_bands.py 1,2
+forward (1,2) at 13 bands: excluded nodes 43814903 shapes 0 regions 242947614 gaps 33065430
+forward (2,2) at 13 bands: excluded nodes 73 shapes 0 regions 792 gaps 53
+forward (2,2) at 14 bands: excluded nodes 154623 shapes 0 regions 2753837 gaps 108921
+forward (2,3) at 16 bands: excluded nodes 14080 shapes 0 regions 118083 gaps 10747
+forward (2,3) at 17 bands: excluded nodes 4965421 shapes 0 regions 59118650 gaps 4063373
+Verified the integer bounds and all five final forward cases.

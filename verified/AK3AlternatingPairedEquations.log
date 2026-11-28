@@ -1,0 +1,9 @@
+'AK3.SSeven.Endpoint.Weighted.ZeroCycle.reverse_zero_triple_forces_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.Endpoint.Weighted.ZeroCycle.alternating_six_requires_paired_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.Endpoint.Weighted.ZeroCycle.no_alternating_six_of_paired_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
