@@ -2,19 +2,33 @@ import Model
 
 namespace AK3.Final
 
-def allN (n : Nat) (test : Nat → Bool) := (List.range n).all test
+def testBelow (test : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | n+1 => test n && testBelow test n
 
-private theorem getAll {n i : Nat} {f : Nat → Bool} (h : allN n f) (hi : i < n) : f i :=
-  List.all_eq_true.mp h i (List.mem_range.mpr hi)
+def allN (n : Nat) (test : Nat → Bool) := testBelow test n
+
+theorem getAll {n i : Nat} {f : Nat → Bool} (h : allN n f) (hi : i < n) : f i :=
+  by
+    induction n with
+    | zero => omega
+    | succ n ih =>
+      change (f n && testBelow f n) = true at h
+      simp only [Bool.and_eq_true] at h
+      by_cases heq : i = n
+      · simpa [heq] using h.1
+      · exact ih h.2 (by omega)
 
 def triangleCheck (I : Inputs) (P : Prices) (a : Nat) : Bool :=
-  allN I.palette.size fun b => allN I.palette.size fun c =>
-  allN 3 fun s => allN 3 fun t => allN 3 fun u =>
-    !identity3 I.palette[a]! I.palette[b]! I.palette[c]! s t u ||
-    decide (rawAngle I P a b s + rawAngle I P b c t + rawAngle I P c a u ≤ 0)
+  allN I.paletteSize fun b =>
+    (I.palette a).kind != (I.palette b).kind || allN I.paletteSize fun c =>
+    (I.palette b).kind != (I.palette c).kind || allN 3 fun s => allN 3 fun t =>
+    let u := (6 - (s+t)) % 3
+    !identity3 (I.palette a) (I.palette b) (I.palette c) s t u ||
+    decide (rawAngle P a b s + rawAngle P b c t + rawAngle P c a u ≤ 0)
 
 def outgoing (P : Prices) (i : Nat) : List Turn :=
-  P.cheap[i]!.map fun (k,_) => ⟨i,k/3,k%3⟩
+  (P.cheap i).map fun (k,_) => ⟨i,k/3,k%3⟩
 
 def fee (P : Prices) : Int := if P.markNine then P.threshold+1 else 0
 def nines (ts : List Turn) : Nat := (ts.map Turn.src).count 9
@@ -31,7 +45,7 @@ def squareCheck (I : Inputs) (P : Prices) (i : Nat) : Bool :=
     !closed4 I a b c d || enough P a b c d
 
 def bandCheck (I : Inputs) (P : Prices) (i : Nat) : Bool :=
-  (bandRow I i).all (bandOK I P)
+  allN 338 fun j => (bandsAt I i j).all (bandOK I P)
 
 def strictGap (P : Prices) (c : Case) : Bool :=
   decide (2*P.bandCap*c.edges + squareBound P*c.squares + fee P <
@@ -39,7 +53,7 @@ def strictGap (P : Prices) (c : Case) : Bool :=
 
 structure Checked (I : Inputs) (P : Prices) (c : Case) : Prop where
   bands : ∀ i < 338, bandCheck I P i
-  triangles : ∀ i < I.palette.size, triangleCheck I P i
+  triangles : ∀ i < I.paletteSize, triangleCheck I P i
   squares : ∀ i < 338, squareCheck I P i
   markedCuts : ∀ i < 54, (cutsOf c).count i ≤ 1
   gap : strictGap P c
@@ -66,10 +80,18 @@ private theorem inOutgoing {P : Prices} {t : Turn} (hs : t.phase < 3)
 private theorem tri_le {I : Inputs} {P : Prices} {c : Case} (C : Checked I P c)
     (r : Triangle) (h : r.Valid I) : total (value I P) r.turns ≤ 0 := by
   rcases h with ⟨hi,hj,hk,hs,ht,hu,hid⟩
-  have row := C.triangles _ hi
-  have check := getAll (getAll (getAll (getAll (getAll row hj) hk) hs) ht) hu
   simp only [color] at hid
-  simp only [hid, Bool.not_true, Bool.false_or, decide_eq_true_eq] at check
+  have laws := hid
+  simp only [identity3,Bool.and_eq_true,beq_iff_eq] at laws
+  obtain ⟨⟨⟨ab,bc⟩,phase⟩,_⟩ := laws
+  have hu' : (6 - (r.s + r.t)) % 3 = r.u := by omega
+  have h1 := getAll (C.triangles _ hi) hj
+  simp [ab] at h1
+  have h2 := getAll h1 hk
+  simp [bc] at h2
+  have h3 := getAll (n := 3) (i := r.s) h2 hs
+  have check := getAll (n := 3) (i := r.t) h3 ht
+  simp only [hu', hid, Bool.not_true, Bool.false_or, decide_eq_true_eq] at check
   simp only [Triangle.turns,total,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero]
   exact Int.le_trans (Int.add_le_add (Int.min_le_left ..)
     (Int.add_le_add (Int.min_le_left ..) (Int.min_le_left ..))) (by dsimp only; omega)
@@ -211,7 +233,8 @@ theorem exclude {I : Inputs} {P : Prices} {c : Case} (C : Checked I P c) : ¬ No
   have bands := hb D.bands (by
     intro b h
     obtain ⟨i,hi,hm⟩ := D.admissible b h
-    exact List.all_eq_true.mp (C.bands i hi) b hm)
+    obtain ⟨j,hj,hb⟩ := List.mem_flatMap.mp hm
+    exact List.all_eq_true.mp (getAll (C.bands i hi) (List.mem_range.mp hj)) b hb)
   rw [total_perm _ D.covered,total_perm _ D.incident,total_append,D.bandCount] at bands
   have sqs := hs D.squares (fun _ h => h)
   rw [D.squareCount] at sqs

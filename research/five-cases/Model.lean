@@ -9,10 +9,21 @@ structure Color where
   exponent : Nat
   deriving Inhabited, Repr
 
+/-- A fixed-width column, indexed directly by a shift of its literal bit string. -/
+structure Column where
+  bits : Nat
+  width : Nat
+
+def Column.get (c : Column) (i : Nat) := (c.bits >>> (c.width * i)) % (2 ^ c.width)
+
 structure Inputs where
-  palette : Array Color
-  colors : Array Nat
-  heights : Array Nat
+  paletteSize : Nat
+  kinds : Column
+  exponents : Column
+  colors : Column
+  heights : Column
+
+def Inputs.palette (I : Inputs) (i : Nat) : Color := ⟨I.kinds.get i, I.exponents.get i⟩
 
 structure Case where
   p : Nat
@@ -22,10 +33,10 @@ structure Case where
   deriving DecidableEq, Repr
 
 structure Prices where
-  weights : Array Int
-  angles : Array (Array Int)
+  weights : Nat
+  angles : Nat → Nat
   -- Per source cut, pairs of (3 * destination + phase, square cost).
-  cheap : Array (List (Nat × Nat))
+  cheap : Nat → List (Nat × Nat)
   bandCap : Int
   angleCap : Int
   threshold : Nat
@@ -35,14 +46,14 @@ def face (i : Nat) : Nat :=
   if i < 4 then 0 else if i < 8 then 1 else if i < 12 then 2
   else if i < 54 then 3 else if i < 196 then 4 else 5
 
-def lo (f : Nat) : Nat := (#[0,4,8,12,54,196] : Array Nat)[f]!
-def size (f : Nat) : Nat := (#[4,4,4,42,142,142] : Array Nat)[f]!
+def lo (f : Nat) : Nat := if f < 3 then 4*f else if f == 3 then 12 else if f == 4 then 54 else 196
+def size (f : Nat) : Nat := if f < 3 then 4 else if f == 3 then 42 else 142
 def advance (i k : Nat) : Nat :=
   let f := face i
   lo f + (i - lo f + k) % size f
 def prev (i : Nat) : Nat := advance i (size (face i) - 1)
-def color (I : Inputs) (i : Nat) := I.palette[I.colors[i]!]!
-def rot (s : Nat) : Nat := (#[1,4,2] : Array Nat)[s % 3]!
+def color (I : Inputs) (i : Nat) := I.palette (I.colors.get i)
+def rot (s : Nat) : Nat := if s % 3 == 0 then 1 else if s % 3 == 1 then 4 else 2
 def factor (kind s : Nat) := if kind == 0 then 1 else rot s
 def modulus (kind : Nat) := if kind == 0 then 5 else 7
 
@@ -50,9 +61,9 @@ def modulus (kind : Nat) := if kind == 0 then 5 else 7
 def transport (I : Inputs) (i j s : Nat) : Option Nat :=
   let a := color I i
   let b := color I j
-  let t := I.heights[j]!
+  let t := I.heights.get j
   if a.kind == b.kind && (b.exponent + factor a.kind (t+s) * a.exponent) % modulus a.kind == 0
-  then some ((t+s+I.heights[i]!)%3) else none
+  then some ((t+s+I.heights.get i)%3) else none
 
 def circuit (I : Inputs) : Nat → Nat → Nat → Nat → Option Nat
   | 0, _, _, s => some s
@@ -86,7 +97,7 @@ def extend (I : Inputs) (first : Turn) : Nat → Nat → Nat → Nat → List Na
   | 0, _, _, _, _ => []
   | k+1, i, j, s, covered =>
     if canceled I i j s then [] else
-    let second := Turn.mk (prev j) i ((I.heights[prev j]! + s) % 3)
+    let second := Turn.mk (prev j) i ((I.heights.get (prev j) + s) % 3)
     let tail := match transport I i (prev j) s with
       | none => []
       | some t => extend I first k (advance i 1) (prev j) t (prev j :: i :: covered)
@@ -100,7 +111,7 @@ def bandsAt (I : Inputs) (i j : Nat) : List Band :=
   let width := if f == g && f < 4 then ((j + size f - i) % size f + 1)/2
                else min (size f) (size g)
   [0,1,2].flatMap fun s =>
-    extend I ⟨prev i,j,(I.heights[prev i]! + 3 - s)%3⟩ width i j s []
+    extend I ⟨prev i,j,(I.heights.get (prev i) + 3 - s)%3⟩ width i j s []
 
 def bandRow (I : Inputs) (i : Nat) := (List.range 338).flatMap (bandsAt I i)
 
@@ -110,24 +121,24 @@ def cutsOf (c : Case) : List Nat :=
 
 def total {α} (w : α → Int) (xs : List α) : Int := (xs.map w).sum
 
-def rawAngle (I : Inputs) (P : Prices) (a b s : Nat) : Int :=
-  let x := I.palette[a]!
-  let y := I.palette[b]!
-  if (x.exponent + factor x.kind s * y.exponent) % modulus x.kind == 0
-  then P.angleCap else P.angles[a]![3*b+s]!
+def signedField (bits index : Nat) : Int :=
+  Int.ofNat ((bits >>> (24*index)) % 0x1000000) - 0x800000
+
+def rawAngle (P : Prices) (a b s : Nat) : Int :=
+  signedField (P.angles a) (3*b+s)
 
 def lookup (fallback key : Nat) : List (Nat × Nat) → Nat
   | [] => fallback
   | (k,v) :: rest => if key == k then v else lookup fallback key rest
 
 def cost (P : Prices) (t : Turn) : Nat :=
-  lookup (P.threshold + 1) (3*t.dst+t.phase) P.cheap[t.src]!
+  lookup (P.threshold + 1) (3*t.dst+t.phase) (P.cheap t.src)
 
 def value (I : Inputs) (P : Prices) (t : Turn) : Int :=
-  min (2 * rawAngle I P I.colors[t.src]! I.colors[t.dst]! t.phase)
+  min (2 * rawAngle P (I.colors.get t.src) (I.colors.get t.dst) t.phase)
       (2 * P.angleCap - (cost P t : Int))
 
-def weight (P : Prices) (i : Nat) : Int := 2 * P.weights[advance i 1]!
+def weight (P : Prices) (i : Nat) : Int := 2 * signedField P.weights i
 def bandOK (I : Inputs) (P : Prices) (b : Band) : Bool :=
   total (weight P) b.cuts ≤ 2 * P.bandCap + value I P b.a + value I P b.b
 
@@ -168,8 +179,8 @@ def Triangle.turns (r : Triangle) : List Turn :=
   [⟨r.i,r.j,r.s⟩, ⟨r.j,r.k,r.t⟩, ⟨r.k,r.i,r.u⟩]
 
 def Triangle.Valid (r : Triangle) (I : Inputs) : Prop :=
-  I.colors[r.i]! < I.palette.size ∧ I.colors[r.j]! < I.palette.size ∧
-  I.colors[r.k]! < I.palette.size ∧ r.s < 3 ∧ r.t < 3 ∧ r.u < 3 ∧
+  (I.colors.get r.i) < I.paletteSize ∧ (I.colors.get r.j) < I.paletteSize ∧
+  (I.colors.get r.k) < I.paletteSize ∧ r.s < 3 ∧ r.t < 3 ∧ r.u < 3 ∧
   identity3 (color I r.i) (color I r.j) (color I r.k) r.s r.t r.u
 
 structure Square where

@@ -13,8 +13,15 @@ def key(a, b, width):
     return (*x, *y, width)
 
 
-def submitted(p, q):
+def submitted(p, q, lean_labels):
     _, _, tapes, ignored = prepared_forward_bands(p, q)
+    if lean_labels is not None:
+        representatives = [*tapes[:4], tapes[4], tapes[4+p]]
+        labels = [(kind, e % (7 if kind else 5), phase)
+                  for tape in representatives for kind, e, phase in tape]
+        if labels != lean_labels:
+            raise ValueError(f"Decoded boundary tape differs at split {(p,q)}")
+        print(f"({p},{q}): matched all {len(labels)} decoded boundary syllables and phases")
     offsets = list(accumulate(map(len, tapes), initial=0))
     # Project each ordinary copy onto the representative of its sign.
     folded = [(offsets[f] if f < 4 else (54 if f < 4 + p else 196)) + j
@@ -31,7 +38,10 @@ def submitted(p, q):
     return result
 
 
-def main(path):
+def main(path, label_path=None):
+    lean_labels = None
+    if label_path is not None:
+        lean_labels = [tuple(map(int, line.split())) for line in label_path.read_text().splitlines()]
     computed = set()
     with path.open() as source:
         for line in source:
@@ -39,7 +49,7 @@ def main(path):
             computed.add(key((i,j,s), (k,l,t), w))
     print(f"Lean catalogue: {len(computed)} projected phased bands")
     for p,q in sorted({(p,q) for p,q,_ in CASES}):
-        original = submitted(p, q)
+        original = submitted(p, q, lean_labels)
         missing = original - computed
         if missing:
             raise ValueError(f"Missing band at {(p,q)}: {min(missing)}")
@@ -48,4 +58,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: compare.py bands.txt [labels.txt]")
+    main(*map(Path, sys.argv[1:]))
